@@ -1,3 +1,63 @@
+# Nginx Proxy Manager with country blocking
+
+This is an unofficial fork of [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager)
+that lets you choose which countries can reach your sites, by ticking them in a list.
+Everything else works as it does in the original, version 2.17.1.
+
+## What's different
+
+| | Original | This fork |
+| --- | --- | --- |
+| Allow or block visitors by country | Hand-written Nginx config | Tick countries in the admin interface |
+| One rule for every Proxy Host | - | **Countries** in the top menu |
+| A different rule for one Proxy Host | - | **Countries** tab when you edit it |
+| Country database | Get and update your own | Downloaded for you and updated monthly, no account needed |
+
+- A site's own rule wins over the universal one, unless you turn on "Override sites that have their own setting".
+- Your local network is always allowed. Blocked visitors get a 403 error.
+- Let's Encrypt renewals still get through.
+- Country rules cover Proxy Hosts only, not Redirection Hosts, Streams or 404 Hosts.
+- Behind Cloudflare or another proxy, the country checked may be the proxy's rather than the visitor's.
+- Blocking by country cuts down unwanted traffic, but a VPN gets around it. Keep your logins secure too.
+
+## Installing this fork
+
+The code is in the [`geo-block`](https://github.com/flesheatingbug/nginx-proxy-manager/tree/geo-block) branch.
+There is no ready-made image, so Docker builds it on your server:
+
+```yml
+services:
+  app:
+    build:
+      context: https://github.com/flesheatingbug/nginx-proxy-manager.git#geo-block
+      dockerfile: docker/geo-block.Dockerfile
+    image: npm-geo:latest
+    pull_policy: build
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '81:81'
+      - '443:443'
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+```
+
+**Already using Nginx Proxy Manager?** Keep your existing volumes and your hosts, certificates and logins carry over.
+Back up the data folder first: this fork adds to the database, and the original may not start on it afterwards.
+
+More detail is in the
+[country access documentation](https://github.com/flesheatingbug/nginx-proxy-manager/blob/geo-block/docs/src/advanced-config/index.md#country-access-geo-block).
+Please report problems with country blocking [to this fork](https://github.com/flesheatingbug/nginx-proxy-manager),
+not to the original project.
+
+Country data: [IP Geolocation by DB-IP](https://db-ip.com), licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+---
+
+The original README follows. Its Quick Setup installs the original, without country blocking.
+
 <p align="center">
 	<img src="https://nginxproxymanager.com/github.png">
 	<br><br>
