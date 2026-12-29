@@ -39,6 +39,11 @@ class ProxyHost extends Model {
 			this.meta = {};
 		}
 
+		// Default for geo_mode, follows the universal setting
+		if (typeof this.geo_mode === "undefined") {
+			this.geo_mode = "default";
+		}
+
 		this.domain_names.sort();
 	}
 

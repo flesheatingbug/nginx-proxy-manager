@@ -365,6 +365,15 @@
 	"geo-block.credit": {
 		"defaultMessage": "Geolocalização de IP por DB-IP"
 	},
+	"geo-block.default": {
+		"defaultMessage": "Usar a definição universal"
+	},
+	"geo-block.enforce": {
+		"defaultMessage": "Substituir a definição dos sites que têm uma própria"
+	},
+	"geo-block.enforced": {
+		"defaultMessage": "A definição universal substitui a de todos os sites, por isso a definição deste site não é usada."
+	},
 	"geo-block.hint": {
 		"defaultMessage": "As redes locais são sempre permitidas. Os visitantes bloqueados recebem um erro 403."
 	},
@@ -382,6 +391,15 @@
 	},
 	"geo-block.search": {
 		"defaultMessage": "Procurar países"
+	},
+	"geo-block.universal": {
+		"defaultMessage": "Países para todos os sites"
+	},
+	"geo-block.universal.current": {
+		"defaultMessage": "Definição universal atual"
+	},
+	"geo-block.universal.hint": {
+		"defaultMessage": "Aplica-se a todos os Proxy Hosts sem definição própria no separador Países."
 	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Bloquear Exploits Comuns"

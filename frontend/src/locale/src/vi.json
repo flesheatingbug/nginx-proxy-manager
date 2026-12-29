@@ -458,6 +458,15 @@
 	"geo-block.credit": {
 		"defaultMessage": "Định vị IP bởi DB-IP"
 	},
+	"geo-block.default": {
+		"defaultMessage": "Dùng cài đặt chung"
+	},
+	"geo-block.enforce": {
+		"defaultMessage": "Ghi đè các trang có cài đặt riêng"
+	},
+	"geo-block.enforced": {
+		"defaultMessage": "Cài đặt chung đang ghi đè mọi trang, nên cài đặt riêng của trang này không được dùng."
+	},
 	"geo-block.hint": {
 		"defaultMessage": "Mạng nội bộ luôn được cho phép. Khách bị chặn sẽ nhận lỗi 403."
 	},
@@ -475,6 +484,15 @@
 	},
 	"geo-block.search": {
 		"defaultMessage": "Tìm quốc gia"
+	},
+	"geo-block.universal": {
+		"defaultMessage": "Quốc gia cho mọi trang"
+	},
+	"geo-block.universal.current": {
+		"defaultMessage": "Cài đặt chung hiện tại"
+	},
+	"geo-block.universal.hint": {
+		"defaultMessage": "Áp dụng cho mọi Proxy Host không có cài đặt riêng trong thẻ Quốc gia."
 	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Chặn các hoạt động khai thác phổ biến"

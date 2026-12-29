@@ -223,6 +223,9 @@ For reference, the default configuration can be found [here](https://github.com/
 The Countries tab of a Proxy Host can allow only the countries you tick, or block them. Local networks
 are always allowed, and blocked visitors get a 403.
 
+The Countries page in the top menu sets one rule for every Proxy Host. A site can have its own rule instead, in
+its Countries tab, unless the universal one is set to override those.
+
 - Visitors whose country isn't known are refused by "Only allow", and let in by "Block".
 - The country database is downloaded to `/data/geoip` from [DB-IP](https://db-ip.com) and updated monthly.
   Until the first download finishes every country is unknown.

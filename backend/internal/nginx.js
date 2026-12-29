@@ -4,11 +4,18 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import _ from "lodash";
 import errs from "../lib/error.js";
-import { assertAccessListRenderable, assertHostRenderable, isTokenSafe, unsafeValueError } from "../lib/nginx-values.js";
+import { effectiveGeoBlock } from "../lib/geo-block.js";
+import {
+	assertAccessListRenderable,
+	assertHostRenderable,
+	isTokenSafe,
+	unsafeValueError,
+} from "../lib/nginx-values.js";
 import utils from "../lib/utils.js";
 import { debug, nginx as logger } from "../logger.js";
 import accessListModel from "../models/access_list.js";
 import certificateModel from "../models/certificate.js";
+import settingModel from "../models/setting.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -361,6 +368,11 @@ const internalNginx = {
 				.andWhere("id", host.certificate_id)
 				.first();
 			host.certificate = certificate ? JSON.parse(JSON.stringify(certificate)) : null;
+		}
+
+		if (host_type === "proxy_host") {
+			const setting = await settingModel.query().where("id", "geo-block").first();
+			Object.assign(host, effectiveGeoBlock(host, setting));
 		}
 
 		if (host_type === "proxy_host" && host.access_list_id > 0) {

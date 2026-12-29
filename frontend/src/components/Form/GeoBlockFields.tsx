@@ -15,20 +15,27 @@ const COUNTRY_CODES = flagCodes.filter((code) => code.length === 2 && !NOT_LOCAT
 // So that "Reunion" finds "Réunion"
 const searchable = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-export function GeoBlockFields() {
+export const useCountries = () => {
 	const { locale } = useLocaleState();
-	const { values, setFieldValue } = useFormikContext<any>();
-	const [search, setSearch] = useState("");
-
-	const mode: string = values.geoMode;
-	const selected: string[] = values.geoCountries;
-
-	const countries = useMemo(() => {
+	return useMemo(() => {
 		const names = new Intl.DisplayNames([locale || "en"], { type: "region" });
 		return COUNTRY_CODES.map((code) => ({ code, name: names.of(code) || code })).sort((a, b) =>
 			a.name.localeCompare(b.name, locale),
 		);
 	}, [locale]);
+};
+
+interface Props {
+	// Adds the option to follow the universal setting
+	forHost?: boolean;
+}
+export function GeoBlockFields({ forHost = false }: Props) {
+	const countries = useCountries();
+	const { values, setFieldValue } = useFormikContext<any>();
+	const [search, setSearch] = useState("");
+
+	const mode: string = values.geoMode;
+	const selected: string[] = values.geoCountries;
 
 	const term = searchable(search.trim());
 	const visible = countries.filter(
@@ -49,12 +56,13 @@ export function GeoBlockFields() {
 					<T id="geo-block" />
 				</label>
 				<Field as="select" id="geoMode" name="geoMode" className="form-select">
+					{forHost && <option value="default">{intl.formatMessage({ id: "geo-block.default" })}</option>}
 					<option value="off">{intl.formatMessage({ id: "geo-block.off" })}</option>
 					<option value="allow">{intl.formatMessage({ id: "geo-block.allow" })}</option>
 					<option value="block">{intl.formatMessage({ id: "geo-block.block" })}</option>
 				</Field>
 			</div>
-			{mode !== "off" && (
+			{(mode === "allow" || mode === "block") && (
 				<>
 					{mode === "allow" && selected.length === 0 && (
 						<div className="alert alert-warning" role="alert">

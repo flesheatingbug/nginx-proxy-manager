@@ -25,7 +25,7 @@ const fetchProxyHost = (id: number | "new") => {
 			hstsEnabled: false,
 			hstsSubdomains: false,
 			trustForwardedProto: false,
-			geoMode: "off",
+			geoMode: "default",
 			geoCountries: [],
 		} as ProxyHost);
 	}

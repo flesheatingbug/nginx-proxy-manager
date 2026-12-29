@@ -1,7 +1,32 @@
 import fs from "node:fs";
 import errs from "../lib/error.js";
 import settingModel from "../models/setting.js";
+import internalGeoBlock from "./geo-block.js";
 import internalNginx from "./nginx.js";
+
+// The API schema covers every setting, so which values belong to which is checked here
+const settingFields = {
+	"default-site": { values: ["congratulations", "404", "444", "redirect", "html"], meta: ["redirect", "html"] },
+	"geo-block": { values: ["off", "allow", "block"], meta: ["countries", "enforce"] },
+};
+
+/**
+ * @param   {Object}  data
+ * @throws  {ValidationError}
+ */
+export const assertSettingFields = (data) => {
+	const fields = settingFields[data.id];
+	if (!fields) {
+		return;
+	}
+	if (typeof data.value !== "undefined" && !fields.values.includes(data.value)) {
+		throw new errs.ValidationError(`${data.value} is not a valid value for ${data.id}`);
+	}
+	const unknown = Object.keys(data.meta || {}).find((key) => !fields.meta.includes(key));
+	if (unknown) {
+		throw new errs.ValidationError(`${unknown} is not valid for ${data.id}`);
+	}
+};
 
 const internalSetting = {
 	/**
@@ -11,6 +36,8 @@ const internalSetting = {
 	 * @return {Promise}
 	 */
 	update: (access, data) => {
+		let previous;
+
 		return access
 			.can("settings:update", data.id)
 			.then((/*access_data*/) => {
@@ -23,6 +50,9 @@ const internalSetting = {
 						`Setting could not be updated, IDs do not match: ${row.id} !== ${data.id}`,
 					);
 				}
+
+				assertSettingFields(data);
+				previous = { value: row.value, meta: row.meta };
 
 				return settingModel.query().where({ id: data.id }).patch(data);
 			})
@@ -67,6 +97,16 @@ const internalSetting = {
 									throw new errs.ValidationError("Could not reconfigure Nginx. Please check logs.");
 								});
 						});
+				}
+
+				if (row.id === "geo-block") {
+					return internalGeoBlock.regenerateHosts().then(
+						() => row,
+						async () => {
+							await settingModel.query().where({ id: row.id }).patch(previous);
+							throw new errs.ValidationError("Could not reconfigure Nginx. Please check logs.");
+						},
+					);
 				}
 				return row;
 			});

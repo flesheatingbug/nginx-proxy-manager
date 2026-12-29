@@ -458,6 +458,15 @@
 	"geo-block.credit": {
 		"defaultMessage": "IP Geolocation by DB-IP"
 	},
+	"geo-block.default": {
+		"defaultMessage": "Use the universal setting"
+	},
+	"geo-block.enforce": {
+		"defaultMessage": "Override sites that have their own setting"
+	},
+	"geo-block.enforced": {
+		"defaultMessage": "The universal setting is overriding every site, so this site's own setting isn't used."
+	},
 	"geo-block.hint": {
 		"defaultMessage": "Local networks are always allowed. Blocked visitors get a 403 error."
 	},
@@ -475,6 +484,15 @@
 	},
 	"geo-block.search": {
 		"defaultMessage": "Search countries"
+	},
+	"geo-block.universal": {
+		"defaultMessage": "Countries For Every Site"
+	},
+	"geo-block.universal.current": {
+		"defaultMessage": "Universal setting now"
+	},
+	"geo-block.universal.hint": {
+		"defaultMessage": "Applies to every Proxy Host that doesn't have its own setting in its Countries tab."
 	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Block Common Exploits"

@@ -458,6 +458,15 @@
 	"geo-block.credit": {
 		"defaultMessage": "IP geolokatsioon: DB-IP"
 	},
+	"geo-block.default": {
+		"defaultMessage": "Kasuta üldist seadet"
+	},
+	"geo-block.enforce": {
+		"defaultMessage": "Kirjuta üle saidid, millel on oma seade"
+	},
+	"geo-block.enforced": {
+		"defaultMessage": "Üldine seade kehtib kõigile saitidele, seega selle saidi oma seadet ei kasutata."
+	},
 	"geo-block.hint": {
 		"defaultMessage": "Kohalikud võrgud on alati lubatud. Blokeeritud külastajad saavad veateate 403."
 	},
@@ -475,6 +484,15 @@
 	},
 	"geo-block.search": {
 		"defaultMessage": "Otsi riike"
+	},
+	"geo-block.universal": {
+		"defaultMessage": "Riigid kõigi saitide jaoks"
+	},
+	"geo-block.universal.current": {
+		"defaultMessage": "Praegune üldine seade"
+	},
+	"geo-block.universal.hint": {
+		"defaultMessage": "Kehtib kõigile puhverserveri hostidele, millel pole riikide vahekaardil oma seadet."
 	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Blokeeri levinud ründed"

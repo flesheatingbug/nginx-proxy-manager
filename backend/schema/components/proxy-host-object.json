@@ -158,8 +158,8 @@
 		},
 		"geo_mode": {
 			"type": "string",
-			"description": "Geo Block: allow only the listed countries, or block them",
-			"enum": ["off", "allow", "block"],
+			"description": "Geo Block: allow only the listed countries, block them, or follow the geo-block setting (default)",
+			"enum": ["default", "off", "allow", "block"],
 			"example": "allow"
 		},
 		"geo_countries": {

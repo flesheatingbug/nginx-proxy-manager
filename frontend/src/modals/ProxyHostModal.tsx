@@ -9,8 +9,8 @@ import {
 	AccessField,
 	Button,
 	DomainNamesField,
-	GeoBlockFields,
 	HasPermission,
+	HostGeoBlockFields,
 	Loading,
 	LocationsFields,
 	NginxConfigField,
@@ -111,7 +111,7 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 							hstsSubdomains: data?.hstsSubdomains || false,
 							trustForwardedProto: data?.trustForwardedProto || false,
 							// Countries tab
-							geoMode: data?.geoMode || "off",
+							geoMode: data?.geoMode || "default",
 							geoCountries: data?.geoCountries || [],
 							// Advanced tab
 							advancedConfig: data?.advancedConfig || "",
@@ -390,7 +390,7 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 												<SSLOptionsFields color="bg-lime" forProxyHost={true} />
 											</div>
 											<div className="tab-pane" id="tab-countries" role="tabpanel">
-												<GeoBlockFields />
+												<HostGeoBlockFields canViewUniversal={!!isAdmin} />
 											</div>
 											{isAdmin && (
 												<div className="tab-pane" id="tab-advanced" role="tabpanel">
