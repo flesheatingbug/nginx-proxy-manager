@@ -86,6 +86,18 @@ const setupDefaultSettings = async () => {
 		});
 		logger.info("Default settings added");
 	}
+
+	const geoBlock = await settingModel.query().select("id").where({ id: "geo-block" }).first();
+
+	if (!geoBlock?.id) {
+		await settingModel.query().insert({
+			id: "geo-block",
+			name: "Countries",
+			description: "Which countries can connect to Proxy Hosts",
+			value: "off",
+			meta: {},
+		});
+	}
 };
 
 /**

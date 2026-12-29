@@ -1,0 +1,3 @@
+geoip2 /data/geoip/country.mmdb {
+	$npm_geo_country country iso_code;
+}

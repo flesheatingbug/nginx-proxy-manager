@@ -23,7 +23,9 @@
 		"locations",
 		"hsts_enabled",
 		"hsts_subdomains",
-		"trust_forwarded_proto"
+		"trust_forwarded_proto",
+		"geo_mode",
+		"geo_countries"
 	],
 	"properties": {
 		"id": {
@@ -153,6 +155,23 @@
 			"type": "boolean",
 			"description": "Trust the forwarded headers",
 			"example": false
+		},
+		"geo_mode": {
+			"type": "string",
+			"description": "Geo Block: allow only the listed countries, block them, or follow the geo-block setting (default)",
+			"enum": ["default", "off", "allow", "block"],
+			"example": "allow"
+		},
+		"geo_countries": {
+			"type": "array",
+			"description": "ISO 3166-1 alpha-2 country codes that geo_mode applies to",
+			"maxItems": 300,
+			"uniqueItems": true,
+			"items": {
+				"type": "string",
+				"pattern": "^[A-Z]{2}$"
+			},
+			"example": ["IE", "GB"]
 		},
 		"certificate": {
 			"oneOf": [

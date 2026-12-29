@@ -39,6 +39,11 @@ class ProxyHost extends Model {
 			this.meta = {};
 		}
 
+		// Default for geo_mode, follows the universal setting
+		if (typeof this.geo_mode === "undefined") {
+			this.geo_mode = "default";
+		}
+
 		this.domain_names.sort();
 	}
 
@@ -53,6 +58,9 @@ class ProxyHost extends Model {
 
 	$parseDatabaseJson(json) {
 		const thisJson = super.$parseDatabaseJson(json);
+		if (thisJson.geo_countries === null) {
+			thisJson.geo_countries = [];
+		}
 		return convertIntFieldsToBool(thisJson, boolFields);
 	}
 
@@ -70,7 +78,7 @@ class ProxyHost extends Model {
 	}
 
 	static get jsonAttributes() {
-		return ["domain_names", "meta", "locations"];
+		return ["domain_names", "meta", "locations", "geo_countries"];
 	}
 
 	static get defaultAllowGraph() {

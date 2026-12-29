@@ -159,6 +159,8 @@ export interface ProxyHost {
 	hstsEnabled: boolean;
 	hstsSubdomains: boolean;
 	trustForwardedProto: boolean;
+	geoMode: "default" | "off" | "allow" | "block";
+	geoCountries: string[];
 	// Expansions:
 	owner?: User;
 	accessList?: AccessList;

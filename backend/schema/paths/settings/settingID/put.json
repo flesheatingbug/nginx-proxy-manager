@@ -14,7 +14,7 @@
 			"schema": {
 				"type": "string",
 				"minLength": 1,
-				"enum": ["default-site"]
+				"enum": ["default-site", "geo-block"]
 			},
 			"required": true,
 			"description": "Setting ID",
@@ -34,7 +34,7 @@
 						"value": {
 							"type": "string",
 							"minLength": 1,
-							"enum": ["congratulations", "404", "444", "redirect", "html"],
+							"enum": ["congratulations", "404", "444", "redirect", "html", "off", "allow", "block"],
 							"example": "html"
 						},
 						"meta": {
@@ -46,6 +46,13 @@
 								},
 								"html": {
 									"type": "string"
+								},
+								"countries": {
+									"$ref": "../../../components/proxy-host-object.json#/properties/geo_countries"
+								},
+								"enforce": {
+									"type": "boolean",
+									"description": "Apply to Proxy Hosts that have a country rule of their own too"
 								}
 							},
 							"example": {

@@ -218,9 +218,32 @@ You can customise the logrotate configuration through a mount (if your custom co
 
 For reference, the default configuration can be found [here](https://github.com/NginxProxyManager/nginx-proxy-manager/blob/develop/docker/rootfs/etc/logrotate.d/nginx-proxy-manager).
 
+## Country access (geo-block)
+
+The Countries tab of a Proxy Host can allow only the countries you tick, or block them. Local networks
+are always allowed, and blocked visitors get a 403.
+
+The Countries page in the top menu sets one rule for every Proxy Host. A site can have its own rule instead, in
+its Countries tab, unless the universal one is set to override those.
+
+- Visitors whose country isn't known are refused by "Only allow", and let in by "Block".
+- The country database is downloaded to `/data/geoip` from [DB-IP](https://db-ip.com) and updated monthly.
+  Until the first download finishes every country is unknown.
+- To use your own MaxMind format database, save it as `/data/geoip/country.mmdb` and set the environment
+  variable `GEOIP_FETCH_ENABLED: 'false'`.
+- Let's Encrypt HTTP challenges are always let through, for hosts that use a Let's Encrypt certificate.
+- Nginx must see the visitor's own address. Behind a CDN or another proxy that doesn't send `X-Real-IP`,
+  it is that proxy's country that gets checked.
+
+To build an image with this feature:
+
+```bash
+docker build -t npm-geo -f docker/geo-block.Dockerfile https://github.com/flesheatingbug/nginx-proxy-manager.git#geo-block
+```
+
 ## Enabling the geoip2 module
 
-To enable the geoip2 module, you can create the custom configuration file `/data/nginx/custom/root_top.conf` and include the following snippet:
+The HTTP module is loaded for you, unless your own configuration already loads it. To load both yourself, create the custom configuration file `/data/nginx/custom/root_top.conf` and include the following snippet:
 
 ```
 load_module /usr/lib/nginx/modules/ngx_http_geoip2_module.so;
