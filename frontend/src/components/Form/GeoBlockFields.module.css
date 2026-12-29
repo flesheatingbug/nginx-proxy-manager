@@ -1,0 +1,4 @@
+.list {
+	max-height: 19rem;
+	overflow-y: auto;
+}

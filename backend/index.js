@@ -2,6 +2,7 @@
 
 import app from "./app.js";
 import internalCertificate from "./internal/certificate.js";
+import internalGeoip from "./internal/geoip.js";
 import internalIpRanges from "./internal/ip_ranges.js";
 import { global as logger } from "./logger.js";
 import { migrateUp } from "./migrate.js";
@@ -9,6 +10,7 @@ import { getCompiledSchema } from "./schema/index.js";
 import setup from "./setup.js";
 
 const IP_RANGES_FETCH_ENABLED = process.env.IP_RANGES_FETCH_ENABLED !== "false";
+const GEOIP_FETCH_ENABLED = process.env.GEOIP_FETCH_ENABLED !== "false";
 
 async function appStart() {
 	return migrateUp()
@@ -28,6 +30,13 @@ async function appStart() {
 			internalCertificate.initTimer();
 			if (IP_RANGES_FETCH_ENABLED) {
 				internalIpRanges.initTimer();
+			}
+			if (GEOIP_FETCH_ENABLED) {
+				// Not awaited, a slow download shouldn't hold up the admin interface
+				internalGeoip.fetch();
+				internalGeoip.initTimer();
+			} else {
+				logger.info("Country database fetch is disabled by environment variable");
 			}
 
 			const server = app.listen(3000, () => {

@@ -9,6 +9,7 @@ import {
 	AccessField,
 	Button,
 	DomainNamesField,
+	GeoBlockFields,
 	HasPermission,
 	Loading,
 	LocationsFields,
@@ -109,6 +110,9 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 							hstsEnabled: data?.hstsEnabled || false,
 							hstsSubdomains: data?.hstsSubdomains || false,
 							trustForwardedProto: data?.trustForwardedProto || false,
+							// Countries tab
+							geoMode: data?.geoMode || "off",
+							geoCountries: data?.geoCountries || [],
 							// Advanced tab
 							advancedConfig: data?.advancedConfig || "",
 							meta: data?.meta || {},
@@ -163,6 +167,18 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 													role="tab"
 												>
 													<T id="column.ssl" />
+												</a>
+											</li>
+											<li className="nav-item" role="presentation">
+												<a
+													href="#tab-countries"
+													className="nav-link"
+													data-bs-toggle="tab"
+													aria-selected="false"
+													tabIndex={-1}
+													role="tab"
+												>
+													<T id="column.countries" />
 												</a>
 											</li>
 											{isAdmin && (
@@ -372,6 +388,9 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 													allowNew
 												/>
 												<SSLOptionsFields color="bg-lime" forProxyHost={true} />
+											</div>
+											<div className="tab-pane" id="tab-countries" role="tabpanel">
+												<GeoBlockFields />
 											</div>
 											{isAdmin && (
 												<div className="tab-pane" id="tab-advanced" role="tabpanel">

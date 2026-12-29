@@ -53,6 +53,9 @@ class ProxyHost extends Model {
 
 	$parseDatabaseJson(json) {
 		const thisJson = super.$parseDatabaseJson(json);
+		if (thisJson.geo_countries === null) {
+			thisJson.geo_countries = [];
+		}
 		return convertIntFieldsToBool(thisJson, boolFields);
 	}
 
@@ -70,7 +73,7 @@ class ProxyHost extends Model {
 	}
 
 	static get jsonAttributes() {
-		return ["domain_names", "meta", "locations"];
+		return ["domain_names", "meta", "locations", "geo_countries"];
 	}
 
 	static get defaultAllowGraph() {

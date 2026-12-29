@@ -266,6 +266,9 @@
 	"column.authorizations": {
 		"defaultMessage": "Authorizations"
 	},
+	"column.countries": {
+		"defaultMessage": "Countries"
+	},
 	"column.custom-locations": {
 		"defaultMessage": "Custom Locations"
 	},
@@ -439,6 +442,39 @@
 	},
 	"form.unsaved-changes": {
 		"defaultMessage": "You have unsaved changes. Are you sure you want to discard them?"
+	},
+	"geo-block": {
+		"defaultMessage": "Country Access"
+	},
+	"geo-block.allow": {
+		"defaultMessage": "Only allow the ticked countries"
+	},
+	"geo-block.block": {
+		"defaultMessage": "Block the ticked countries"
+	},
+	"geo-block.clear": {
+		"defaultMessage": "Clear all"
+	},
+	"geo-block.credit": {
+		"defaultMessage": "IP Geolocation by DB-IP"
+	},
+	"geo-block.hint": {
+		"defaultMessage": "Local networks are always allowed. Blocked visitors get a 403 error."
+	},
+	"geo-block.no-match": {
+		"defaultMessage": "No countries match"
+	},
+	"geo-block.none-allowed": {
+		"defaultMessage": "No countries are ticked, so only your local network can connect."
+	},
+	"geo-block.off": {
+		"defaultMessage": "All countries can connect"
+	},
+	"geo-block.remove": {
+		"defaultMessage": "Remove"
+	},
+	"geo-block.search": {
+		"defaultMessage": "Search countries"
 	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Block Common Exploits"

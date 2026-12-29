@@ -210,6 +210,11 @@ const cases = {
 		injections: [],
 		rejected: ["a:b", "a\nroot:$apr1$x$y", "\u0000"],
 	},
+	countryCode: {
+		valid: ["IE", "GB", "XK"],
+		injections: ["IE 0; } server { listen 9999; #", "IE 0;\ninclude /etc/passwd", "hostnames; #"],
+		rejected: ["", "ie", "IRL", "I", "IE ", "default"],
+	},
 };
 
 const checkers = {
@@ -221,6 +226,7 @@ const checkers = {
 	domainName: (v) => isValid("domainName", v),
 	clientAddress: isValidClientAddress,
 	accessUsername: (v) => isValid("accessUsername", v),
+	countryCode: (v) => isValid("countryCode", v),
 };
 
 describe("nginx value rules", () => {
@@ -321,6 +327,10 @@ describe("API request validation", async () => {
 			["/nginx/dead-hosts", "post", (v) => ({ domain_names: [v] })],
 			["/nginx/certificates", "post", (v) => ({ provider: "letsencrypt", domain_names: [v] })],
 		],
+		countryCode: [
+			["/nginx/proxy-hosts", "post", (v) => proxyHost({ geo_countries: [v] })],
+			["/nginx/proxy-hosts/{hostID}", "put", (v) => ({ geo_countries: [v] })],
+		],
 		clientAddress: [
 			["/nginx/access-lists", "post", (v) => ({ name: "x", clients: [{ directive: "allow", address: v }] })],
 			["/nginx/access-lists/{listID}", "put", (v) => ({ clients: [{ directive: "allow", address: v }] })],
@@ -363,6 +373,7 @@ describe("API request validation", async () => {
 		assert.equal(ph.domain_names.items.pattern, patterns.domainName);
 		assert.equal(body("/nginx/certificates", "post").properties.domain_names.items.pattern, patterns.domainName);
 		assert.equal(ph.forward_host.pattern, patterns.forwardHost);
+		assert.equal(ph.geo_countries.items.pattern, patterns.countryCode);
 		assert.equal(loc.path.pattern, patterns.locationPath);
 		assert.equal(loc.forward_host.pattern, patterns.forwardHost);
 		assert.equal(loc.forward_path.pattern, patterns.forwardPath);
@@ -476,6 +487,19 @@ describe("rendered templates", () => {
 		}
 	}
 
+	it("geo block lists each country as one map entry", async () => {
+		const mapFor = async (geo_mode, geo_countries) => {
+			const ctx = { ...proxyCtx("geo_mode")(geo_mode), geo_countries };
+			const maps = parseNginx(await render("proxy_host.conf", ctx)).filter((s) => s.name === "map");
+			const geo = maps.find((s) => s.args[1] === "$npm_geo_deny_1");
+			return geo?.block.map((s) => `${s.name} ${s.args.join(" ")}`);
+		};
+		assert.deepEqual(await mapFor("allow", ["GB", "IE"]), ["default 1", "GB 0", "IE 0"]);
+		assert.deepEqual(await mapFor("block", ["GB", "IE"]), ["default 0", "GB 1", "IE 1"]);
+		assert.deepEqual(await mapFor("allow", []), ["default 1"]);
+		assert.equal(await mapFor("off", ["IE"]), undefined);
+	});
+
 	it("location path renders as the location's own arguments", async () => {
 		for (const v of cases.locationPath.valid) {
 			const loc = find(parseNginx(await render("_location.conf", locationCtx("path")(v))), "location");
@@ -542,6 +566,9 @@ describe("render-time check (rows saved before validation)", () => {
 		}
 		for (const v of cases.domainName.injections) {
 			refuse("dead_host", host({ domain_names: [v] }), "domain name");
+		}
+		for (const v of cases.countryCode.injections) {
+			refuse("proxy_host", host({ geo_countries: [v] }), "country");
 		}
 		for (const v of cases.clientAddress.injections) {
 			refuse("proxy_host", host({ access_list: { clients: [{ directive: "allow", address: v }] } }), "address");

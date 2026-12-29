@@ -185,6 +185,9 @@
 	"column.authorizations": {
 		"defaultMessage": "Autorizações"
 	},
+	"column.countries": {
+		"defaultMessage": "Países"
+	},
 	"column.custom-locations": {
 		"defaultMessage": "Locations Personalizados"
 	},
@@ -346,6 +349,39 @@
 	},
 	"footer.github-fork": {
 		"defaultMessage": "Faz fork no GitHub"
+	},
+	"geo-block": {
+		"defaultMessage": "Acesso por país"
+	},
+	"geo-block.allow": {
+		"defaultMessage": "Permitir apenas os países assinalados"
+	},
+	"geo-block.block": {
+		"defaultMessage": "Bloquear os países assinalados"
+	},
+	"geo-block.clear": {
+		"defaultMessage": "Limpar tudo"
+	},
+	"geo-block.credit": {
+		"defaultMessage": "Geolocalização de IP por DB-IP"
+	},
+	"geo-block.hint": {
+		"defaultMessage": "As redes locais são sempre permitidas. Os visitantes bloqueados recebem um erro 403."
+	},
+	"geo-block.no-match": {
+		"defaultMessage": "Nenhum país encontrado"
+	},
+	"geo-block.none-allowed": {
+		"defaultMessage": "Nenhum país está assinalado, por isso só a rede local pode ligar-se."
+	},
+	"geo-block.off": {
+		"defaultMessage": "Todos os países podem ligar-se"
+	},
+	"geo-block.remove": {
+		"defaultMessage": "Remover"
+	},
+	"geo-block.search": {
+		"defaultMessage": "Procurar países"
 	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Bloquear Exploits Comuns"

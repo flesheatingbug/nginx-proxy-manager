@@ -266,6 +266,9 @@
 	"column.authorizations": {
 		"defaultMessage": "Autentimised"
 	},
+	"column.countries": {
+		"defaultMessage": "Riigid"
+	},
 	"column.custom-locations": {
 		"defaultMessage": "Kohandatud asukohad"
 	},
@@ -439,6 +442,39 @@
 	},
 	"form.unsaved-changes": {
 		"defaultMessage": "Sul on salvestamata muudatusi. Kas oled kindel, et soovid need tühistada?"
+	},
+	"geo-block": {
+		"defaultMessage": "Riigipõhine ligipääs"
+	},
+	"geo-block.allow": {
+		"defaultMessage": "Luba ainult märgitud riigid"
+	},
+	"geo-block.block": {
+		"defaultMessage": "Blokeeri märgitud riigid"
+	},
+	"geo-block.clear": {
+		"defaultMessage": "Tühjenda kõik"
+	},
+	"geo-block.credit": {
+		"defaultMessage": "IP geolokatsioon: DB-IP"
+	},
+	"geo-block.hint": {
+		"defaultMessage": "Kohalikud võrgud on alati lubatud. Blokeeritud külastajad saavad veateate 403."
+	},
+	"geo-block.no-match": {
+		"defaultMessage": "Sobivaid riike ei leitud"
+	},
+	"geo-block.none-allowed": {
+		"defaultMessage": "Ühtegi riiki pole märgitud, seega saab ühenduda ainult kohalikust võrgust."
+	},
+	"geo-block.off": {
+		"defaultMessage": "Ühenduda saab kõigist riikidest"
+	},
+	"geo-block.remove": {
+		"defaultMessage": "Eemalda"
+	},
+	"geo-block.search": {
+		"defaultMessage": "Otsi riike"
 	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Blokeeri levinud ründed"

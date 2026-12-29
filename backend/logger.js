@@ -115,6 +115,7 @@ const certbot = createLogger("Certbot  ");
 const importer = createLogger("Importer ");
 const setup = createLogger("Setup    ");
 const ipRanges = createLogger("IP Ranges");
+const geoip = createLogger("GeoIP    ");
 const remoteVersion = createLogger("Remote Version");
 
 const debug = (logger, ...args) => {
@@ -123,4 +124,18 @@ const debug = (logger, ...args) => {
 	}
 };
 
-export { debug, global, migrate, express, access, nginx, ssl, certbot, importer, setup, ipRanges, remoteVersion };
+export {
+	debug,
+	global,
+	migrate,
+	express,
+	access,
+	nginx,
+	ssl,
+	certbot,
+	importer,
+	setup,
+	ipRanges,
+	geoip,
+	remoteVersion,
+};
